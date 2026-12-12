@@ -5,9 +5,12 @@
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="description" content="Jayesh Singh — Gameplay &amp; Network Programmer. Building combat systems, AI, and multiplayer netcode in Unreal Engine 5 and Unity." />
-		<link rel="stylesheet" href="assets/css/main.css" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" />
+		<link rel="stylesheet" href="assets/css/fontawesome-all.min.css" />
 		<link rel="stylesheet" href="assets/css/custom.css" />
-		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+		<noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
 	</head>
 	<body>
 
@@ -15,112 +18,118 @@
 		<header class="site-header" id="siteHeader">
 			<div class="nav-inner">
 				<a href="#top" class="brand">
-					<span class="monogram">JS</span>
-					<span class="brand-text">
-						<span class="brand-name">Jayesh Singh</span>
-						<span class="brand-role">Gameplay Programmer</span>
-					</span>
+					<span class="brand-name">Jayesh Singh</span>
+					<span class="brand-role">// Gameplay Programmer</span>
 				</a>
 				<nav>
 					<ul class="nav-links">
-						<li class="nav-link"><a href="#projects">Projects</a></li>
-						<li class="nav-link"><a href="#skills">Skills</a></li>
-						<li class="nav-link"><a href="#experience">Experience</a></li>
-						<li class="nav-link"><a href="#education">Education</a></li>
-						<li><a href="documents/Jayesh_Kumar_Singh_Resume.pdf" class="resume-button" target="_blank" rel="noopener">Resume</a></li>
+						<li class="nav-link"><a href="#projects"><span>01</span>Projects</a></li>
+						<li class="nav-link"><a href="#skills"><span>02</span>Skills</a></li>
+						<li class="nav-link"><a href="#experience"><span>03</span>Experience</a></li>
+						<li class="nav-link"><a href="#education"><span>04</span>Education</a></li>
+						<li><a href="documents/Jayesh_Kumar_Singh_Resume.pdf" class="btn btn-outline btn-sm" target="_blank" rel="noopener">Resume</a></li>
 					</ul>
 				</nav>
 			</div>
 		</header>
 
-		<!-- Hero -->
+		<!-- Hero: gameplay reel behind the intro -->
 		<section class="hero" id="top">
-			<div class="section-wrap">
-				<h1 class="reveal">Jayesh <span class="gradient-text">Singh</span></h1>
-				<p class="hero-role reveal">Gameplay &amp; Network Programmer</p>
+			<video class="hero-reel" poster="images/SpellCodeSlingerZ-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+				<source src="images/SpellCodeSlingerZ.mp4" type="video/mp4" />
+			</video>
+			<div class="section-wrap hero-inner">
+				<p class="kicker reveal">Gameplay &amp; Network Programmer</p>
+				<h1 class="reveal">Jayesh Singh</h1>
 				<p class="hero-intro reveal">
 					I build <strong>combat systems, AI, and character controllers</strong> in Unreal Engine&nbsp;5 with C++,
 					and engineer <strong>multiplayer netcode</strong> in Unity. Currently a Network &amp; Gameplay Programmer
 					at BitForwardGames, shipping <strong>Spell Code SlingerZ</strong> on Steam.
 				</p>
 				<div class="hero-actions reveal">
-					<a href="#projects" class="btn btn-primary">View Projects</a>
-					<a href="documents/Jayesh_Kumar_Singh_Resume.pdf" class="btn btn-ghost" target="_blank" rel="noopener">Download Resume</a>
-					<div class="hero-socials">
+					<a href="#projects" class="btn btn-primary">View Projects <i class="fas fa-arrow-down"></i></a>
+					<a href="documents/Jayesh_Kumar_Singh_Resume.pdf" class="btn btn-outline" target="_blank" rel="noopener">Resume</a>
+					<div class="socials">
 						<a href="https://github.com/jayeshsingh62" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
 						<a href="https://www.linkedin.com/in/jayesh-singh-6b61651b1/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
 						<a href="mailto:jayeshsingh62@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
 					</div>
 				</div>
-				<div class="hero-stats reveal">
-					<div class="stat"><span class="num">4.0</span><span class="label">GPA · MS Game Design, RIT</span></div>
-					<div class="stat"><span class="num">6<span>+</span></span><span class="label">Shipped &amp; in-dev projects</span></div>
-					<div class="stat"><span class="num">UE5 · Unity</span><span class="label">Primary engines</span></div>
-					<div class="stat"><span class="num">Steam</span><span class="label">Title live for wishlist</span></div>
-				</div>
+			</div>
+			<div class="section-wrap">
+				<dl class="hero-stats reveal">
+					<div><dt>Now shipping</dt><dd>Spell Code SlingerZ <span>· Steam</span></dd></div>
+					<div><dt>Engines</dt><dd>UE5 · Unity</dd></div>
+					<div><dt>Projects</dt><dd>6+ <span>shipped &amp; in-dev</span></dd></div>
+					<div><dt>MS Game Design · RIT</dt><dd>4.0 <span>GPA</span></dd></div>
+				</dl>
 			</div>
 		</section>
 
 		<!-- Projects -->
 		<section class="section" id="projects">
 			<div class="section-wrap">
-				<p class="eyebrow reveal">Selected work</p>
-				<h2 class="section-title reveal">Projects</h2>
-				<p class="section-lead reveal">Gameplay systems, AI, and multiplayer — shipped, in development, and prototyped.</p>
+				<header class="section-head reveal">
+					<span class="section-num">01</span>
+					<h2>Projects</h2>
+					<p>Gameplay systems, AI, and multiplayer — shipped, in development, and prototyped.</p>
+				</header>
+
+				<!-- Featured: Spell Code SlingerZ -->
+				<article class="project project-featured reveal">
+					<a class="project-media" href="https://store.steampowered.com/app/4500000/Spell_Code_SlingerZ/" target="_blank" rel="noopener">
+						<video poster="images/SpellCodeSlingerZ-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Spell Code SlingerZ gameplay">
+							<source src="images/SpellCodeSlingerZ.mp4" type="video/mp4" />
+						</video>
+						<span class="badge badge-live">Out on Steam</span>
+					</a>
+					<div class="project-body">
+						<h3>Spell Code SlingerZ</h3>
+						<dl class="spec">
+							<div><dt>Role</dt><dd>Network &amp; Gameplay</dd></div>
+							<div><dt>Studio</dt><dd>BitForwardGames</dd></div>
+							<div><dt>Team</dt><dd>5 people</dd></div>
+							<div><dt>Players</dt><dd>2–4 online</dd></div>
+						</dl>
+						<ul>
+							<li>Architected a peer-to-peer networking foundation for a 2–4 player brawler using Facepunch.Steamworks, with Bestonet rollback netcode for frame-accurate synchronization.</li>
+							<li>Collaborated across a 5-person team over a multi-month cycle, integrating gameplay systems behind version control to keep builds stable.</li>
+							<li>Developed offline AI bot opponents with platform-graph pathfinding (jumps, drops, slides, portals) and three difficulty tiers, verified by an automated simulation harness across 40+ arenas.</li>
+						</ul>
+						<div class="tags"><span>Networking</span><span>Rollback Netcode</span><span>Steamworks</span><span>Multiplayer</span><span>Bot AI</span></div>
+						<div class="project-links">
+							<a class="btn btn-primary btn-sm" href="https://store.steampowered.com/app/4500000/Spell_Code_SlingerZ/" target="_blank" rel="noopener"><i class="fab fa-steam"></i> Buy on Steam</a>
+						</div>
+					</div>
+				</article>
 
 				<div class="projects-grid">
 
-					<!-- Spell Code SlingerZ -->
-					<article class="project-card reveal">
-						<div class="project-media">
-							<a href="https://store.steampowered.com/app/4500000/Spell_Code_SlingerZ/" target="_blank" rel="noopener">
-								<video poster="images/SpellCodeSlingerZ-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Spell Code SlingerZ gameplay">
-									<source src="images/SpellCodeSlingerZ.mp4" type="video/mp4" />
-								</video>
-							</a>
-							<span class="media-badge">On Steam</span>
-						</div>
-						<div class="project-body">
-							<h3>Spell Code SlingerZ</h3>
-							<p class="project-role">Networking &amp; Gameplay · BitForwardGames</p>
-							<ul>
-								<li>Architected a peer-to-peer networking foundation for a 2–4 player brawler using Facepunch.Steamworks, with Bestonet rollback netcode for frame-accurate synchronization.</li>
-								<li>Collaborated across a 5-person team over a multi-month cycle, integrating gameplay systems behind version control to keep builds stable.</li>
-								<li>Developed offline AI bot opponents with platform-graph pathfinding (jumps, drops, slides, portals) and three difficulty tiers, verified by an automated simulation harness across 40+ arenas.</li>
-							</ul>
-							<div class="tech-tags">
-								<span>Networking</span><span>Rollback Netcode</span><span>Steamworks</span><span>Multiplayer</span>
-							</div>
-							<div class="project-links">
-								<a class="steam" href="https://store.steampowered.com/app/4500000/Spell_Code_SlingerZ/" target="_blank" rel="noopener"><i class="fab fa-steam"></i> Buy on Steam</a>
-							</div>
-						</div>
-					</article>
-
 					<!-- Project: Brawler -->
-					<article class="project-card reveal">
+					<article class="project reveal">
 						<div class="project-media">
 							<video poster="images/ProjectBrawler-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Project Brawler combat demo">
 								<source src="images/ProjectBrawler.mp4" type="video/mp4" />
 							</video>
-							<span class="media-badge">In Development</span>
+							<span class="badge">In Development</span>
 						</div>
 						<div class="project-body">
 							<h3>Project: Brawler</h3>
-							<p class="project-role">Solo · Unreal Engine 5</p>
+							<dl class="spec">
+								<div><dt>Role</dt><dd>Solo</dd></div>
+								<div><dt>Engine</dt><dd>UE5 · C++</dd></div>
+							</dl>
 							<ul>
 								<li>Data-driven C++ melee combat system with multi-stage combos, input buffering, and sequence validation for responsive attacks.</li>
 								<li>Versatile 3D character controller (walk, sprint, dodge) wired to a Blueprint animation state machine, with Animation Montages triggered from C++ for dodges and hit reactions.</li>
 								<li>Modular enemy AI via Behavior Trees, with a token-based aggression system and a posture system that rewards stun-window finishers.</li>
 							</ul>
-							<div class="tech-tags">
-								<span>Unreal Engine 5</span><span>C++</span><span>Combat</span><span>AI</span><span>Animation</span>
-							</div>
+							<div class="tags"><span>Combat</span><span>AI</span><span>Animation</span><span>Behavior Trees</span></div>
 						</div>
 					</article>
 
 					<!-- Shards of Kalia -->
-					<article class="project-card reveal">
+					<article class="project reveal">
 						<div class="project-media">
 							<video poster="images/ShardsOfKalia-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Shards of Kalia gameplay">
 								<source src="images/ShardsOfKalia.mp4" type="video/mp4" />
@@ -128,19 +137,20 @@
 						</div>
 						<div class="project-body">
 							<h3>Shards of Kalia</h3>
-							<p class="project-role">AI Programmer · Unity</p>
+							<dl class="spec">
+								<div><dt>Role</dt><dd>AI Programmer</dd></div>
+								<div><dt>Engine</dt><dd>Unity · C#</dd></div>
+							</dl>
 							<ul>
 								<li>Designed and implemented enemy behaviors with state machines for a 2D local co-op game, creating varied, challenging encounter patterns.</li>
 								<li>Integrated UI elements and sound effects to sharpen gameplay feedback.</li>
 							</ul>
-							<div class="tech-tags">
-								<span>Unity</span><span>C#</span><span>AI</span><span>2D Co-op</span>
-							</div>
+							<div class="tags"><span>AI</span><span>State Machines</span><span>2D Co-op</span></div>
 						</div>
 					</article>
 
 					<!-- Feed the Animals -->
-					<article class="project-card reveal">
+					<article class="project reveal">
 						<div class="project-media">
 							<video poster="images/FeedTheAnimals-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Feed the Animals gameplay">
 								<source src="images/FeedTheAnimals.mp4" type="video/mp4" />
@@ -148,14 +158,15 @@
 						</div>
 						<div class="project-body">
 							<h3>Feed the Animals</h3>
-							<p class="project-role">Solo · Unity</p>
+							<dl class="spec">
+								<div><dt>Role</dt><dd>Solo</dd></div>
+								<div><dt>Engine</dt><dd>Unity · C#</dd></div>
+							</dl>
 							<ul>
 								<li>Top-down arcade shooter built in Unity &amp; C#, focused on efficiently managing large numbers of game objects.</li>
 								<li>Object pooling for hundreds of concurrent projectiles and enemies, boosting overall performance by ~30%.</li>
 							</ul>
-							<div class="tech-tags">
-								<span>Unity</span><span>C#</span><span>Object Pooling</span><span>Optimization</span>
-							</div>
+							<div class="tags"><span>Object Pooling</span><span>Optimization</span></div>
 						</div>
 					</article>
 
@@ -166,32 +177,34 @@
 		<!-- Skills -->
 		<section class="section" id="skills">
 			<div class="section-wrap">
-				<p class="eyebrow reveal">Toolbox</p>
-				<h2 class="section-title reveal">Skills &amp; Technologies</h2>
-				<p class="section-lead reveal">The languages, engines, and concepts I reach for when building games.</p>
+				<header class="section-head reveal">
+					<span class="section-num">02</span>
+					<h2>Skills</h2>
+					<p>The languages, engines, and concepts I reach for when building games.</p>
+				</header>
 
-				<div class="skills-groups">
-					<div class="skill-group reveal">
+				<div class="skill-rows">
+					<div class="skill-row reveal">
 						<h3>Languages</h3>
-						<div class="chip-row">
+						<div class="chips">
 							<span class="chip"><img src="images/C++.png" alt="" /> C++</span>
 							<span class="chip"><img src="images/C-Sharp.png" alt="" /> C#</span>
 							<span class="chip"><img src="images/C.png" alt="" /> C</span>
 							<span class="chip">Scripting</span>
 						</div>
 					</div>
-					<div class="skill-group reveal">
+					<div class="skill-row reveal">
 						<h3>Engines &amp; APIs</h3>
-						<div class="chip-row">
+						<div class="chips">
 							<span class="chip"><img src="images/UE-Logo.png" alt="" /> Unreal Engine 5</span>
 							<span class="chip"><img src="images/UE-Logo.png" alt="" /> Unreal Engine 4</span>
 							<span class="chip"><img src="images/Unity.png" alt="" /> Unity</span>
 							<span class="chip">OpenGL</span>
 						</div>
 					</div>
-					<div class="skill-group reveal">
+					<div class="skill-row reveal">
 						<h3>Tools &amp; Tech</h3>
-						<div class="chip-row">
+						<div class="chips">
 							<span class="chip"><img src="images/GIT-logo.png" alt="" /> Git</span>
 							<span class="chip">Perforce</span>
 							<span class="chip">Visual Studio</span>
@@ -199,11 +212,12 @@
 							<span class="chip"><img src="images/AR_Logo.png" alt="" /> AR · ARCore</span>
 						</div>
 					</div>
-					<div class="skill-group reveal">
+					<div class="skill-row reveal">
 						<h3>Concepts</h3>
-						<div class="chip-row">
+						<div class="chips">
 							<span class="chip">Gameplay Systems</span>
 							<span class="chip">AI Programming</span>
+							<span class="chip">Multiplayer Netcode</span>
 							<span class="chip">OOP</span>
 							<span class="chip">Performance Optimization</span>
 							<span class="chip">UI/UX Implementation</span>
@@ -217,48 +231,47 @@
 		<!-- Experience -->
 		<section class="section" id="experience">
 			<div class="section-wrap">
-				<p class="eyebrow reveal">Where I've worked</p>
-				<h2 class="section-title reveal">Experience</h2>
-				<p class="section-lead reveal">From engine and gameplay programming to VR/AR and shipping multiplayer.</p>
+				<header class="section-head reveal">
+					<span class="section-num">03</span>
+					<h2>Experience</h2>
+					<p>From engine and gameplay programming to VR/AR and shipping multiplayer.</p>
+				</header>
 
-				<div class="timeline">
-					<div class="tl-item reveal">
-						<div class="tl-head">
-							<span class="tl-role">Network &amp; Gameplay Programmer</span>
-							<span class="tl-company">· BitForwardGames</span>
-							<span class="tl-date">Sep 2025 – Present · Rochester, NY</span>
+				<div class="jobs">
+					<div class="job reveal">
+						<div class="job-when">Sep 2025 – Present<span>Rochester, NY</span></div>
+						<div class="job-what">
+							<h3>Network &amp; Gameplay Programmer <span>BitForwardGames</span></h3>
+							<p class="job-sub">Spell Code SlingerZ — out now on Steam</p>
+							<ul>
+								<li>Engineered a peer-to-peer networking architecture with custom rollback netcode for synchronized, low-latency multiplayer.</li>
+								<li>Integrated Facepunch.Steamworks for platform connectivity and matchmaking.</li>
+								<li>Managed version control and cross-discipline task delegation to keep builds stable and feature integration smooth.</li>
+							</ul>
 						</div>
-						<p class="tl-sub">Spell Code SlingerZ — available to wishlist on Steam</p>
-						<ul>
-							<li>Engineered a peer-to-peer networking architecture with custom rollback netcode for synchronized, low-latency multiplayer.</li>
-							<li>Integrated Facepunch.Steamworks for platform connectivity and matchmaking.</li>
-							<li>Managed version control and cross-discipline task delegation to keep builds stable and feature integration smooth.</li>
-						</ul>
 					</div>
 
-					<div class="tl-item reveal">
-						<div class="tl-head">
-							<span class="tl-role">Unity Developer (Freelance)</span>
-							<span class="tl-company">· A3ED</span>
-							<span class="tl-date">Mar 2023 – Jan 2024 · Remote</span>
+					<div class="job reveal">
+						<div class="job-when">Mar 2023 – Jan 2024<span>Remote</span></div>
+						<div class="job-what">
+							<h3>Unity Developer (Freelance) <span>A3ED</span></h3>
+							<ul>
+								<li>Built an interactive VR training simulation in Unity with the Oculus SDK — a bulldozer model with 5 interactable components for inspection and disassembly to aid comprehension of complex machinery.</li>
+								<li>Created an AR experience powered by Google ARCore, placing animals at real-world locations using Cesium 3D maps and the Geospatial API.</li>
+							</ul>
 						</div>
-						<ul>
-							<li>Built an interactive VR training simulation in Unity with the Oculus SDK — a bulldozer model with 5 interactable components for inspection and disassembly to aid comprehension of complex machinery.</li>
-							<li>Created an AR experience powered by Google ARCore, placing animals at real-world locations using Cesium 3D maps and the Geospatial API.</li>
-						</ul>
 					</div>
 
-					<div class="tl-item reveal">
-						<div class="tl-head">
-							<span class="tl-role">Junior Intern Developer</span>
-							<span class="tl-company">· FanClash11 Fantasy</span>
-							<span class="tl-date">Oct 2021 – Nov 2021 · Remote</span>
+					<div class="job reveal">
+						<div class="job-when">Oct 2021 – Nov 2021<span>Remote</span></div>
+						<div class="job-what">
+							<h3>Junior Intern Developer <span>FanClash11 Fantasy</span></h3>
+							<ul>
+								<li>Authored a technical design brief outlining core mechanics, engine requirements, and performance targets for a new mobile title.</li>
+								<li>Prototyped a responsive UI and menu system with Unity Scene Management, optimizing asset loading for level transitions under 10 seconds.</li>
+								<li>Implemented and profiled core C# gameplay to guarantee a consistent 30 FPS on mobile hardware.</li>
+							</ul>
 						</div>
-						<ul>
-							<li>Authored a technical design brief outlining core mechanics, engine requirements, and performance targets for a new mobile title.</li>
-							<li>Prototyped a responsive UI and menu system with Unity Scene Management, optimizing asset loading for level transitions under 10 seconds.</li>
-							<li>Implemented and profiled core C# gameplay to guarantee a consistent 30 FPS on mobile hardware.</li>
-						</ul>
 					</div>
 				</div>
 			</div>
@@ -267,33 +280,22 @@
 		<!-- Education -->
 		<section class="section" id="education">
 			<div class="section-wrap">
-				<p class="eyebrow reveal">Academics</p>
-				<h2 class="section-title reveal">Education</h2>
+				<header class="section-head reveal">
+					<span class="section-num">04</span>
+					<h2>Education</h2>
+				</header>
 
 				<div class="edu-grid">
-					<div class="edu-card reveal">
-						<div class="edu-icon"><i class="fas fa-graduation-cap"></i></div>
-						<div>
-							<h3>Rochester Institute of Technology</h3>
-							<p class="edu-degree">MS — Game Design &amp; Development</p>
-							<div class="edu-meta">
-								<span class="gpa">GPA 4.0</span>
-								<span class="edu-date">2024 – 2026 · Rochester, NY</span>
-							</div>
-							<p class="edu-extra">Game Dev Processes · Game Design · AI Programming · Game Graphics Programming · Game Engine Development</p>
-						</div>
+					<div class="edu reveal">
+						<p class="edu-meta">2024 – 2026 · Rochester, NY<span class="gpa">GPA 4.0</span></p>
+						<h3>Rochester Institute of Technology</h3>
+						<p class="edu-degree">MS — Game Design &amp; Development</p>
+						<p class="edu-extra">Game Dev Processes · Game Design · AI Programming · Game Graphics Programming · Game Engine Development</p>
 					</div>
-
-					<div class="edu-card reveal">
-						<div class="edu-icon"><i class="fas fa-university"></i></div>
-						<div>
-							<h3>Bharati Vidyapeeth's College of Engineering, GGSIPU</h3>
-							<p class="edu-degree">B.Tech — Information Technology</p>
-							<div class="edu-meta">
-								<span class="gpa">GPA 8.37</span>
-								<span class="edu-date">2018 – 2022 · Delhi, India</span>
-							</div>
-						</div>
+					<div class="edu reveal">
+						<p class="edu-meta">2018 – 2022 · Delhi, India<span class="gpa">GPA 8.37</span></p>
+						<h3>Bharati Vidyapeeth's College of Engineering, GGSIPU</h3>
+						<p class="edu-degree">B.Tech — Information Technology</p>
 					</div>
 				</div>
 			</div>
@@ -302,44 +304,24 @@
 		<!-- Contact / Footer -->
 		<footer class="site-footer" id="contact">
 			<div class="section-wrap">
-				<p class="eyebrow reveal" style="justify-content:center;">Get in touch</p>
-				<h2 class="section-title reveal">Let's build something</h2>
-				<p class="section-lead reveal">Open to gameplay programming opportunities — feel free to reach out or view my work.</p>
-
-				<div class="contact-methods">
-					<a class="contact-card reveal" href="mailto:jayeshsingh62@gmail.com">
-						<i class="fas fa-envelope"></i>
-						<span><span class="c-label">Email</span><span class="c-value">jayeshsingh62@gmail.com</span></span>
-					</a>
-					<a class="contact-card reveal" href="https://github.com/jayeshsingh62" target="_blank" rel="noopener">
-						<i class="fab fa-github"></i>
-						<span><span class="c-label">GitHub</span><span class="c-value">github.com/jayeshsingh62</span></span>
-					</a>
-					<a class="contact-card reveal" href="https://www.linkedin.com/in/jayesh-singh-6b61651b1/" target="_blank" rel="noopener">
-						<i class="fab fa-linkedin-in"></i>
-						<span><span class="c-label">LinkedIn</span><span class="c-value">linkedin.com/in/jayesh-singh</span></span>
-					</a>
-				</div>
-
+				<p class="kicker reveal">Open to gameplay programming roles</p>
+				<h2 class="reveal">Let's build something.</h2>
+				<a class="footer-mail reveal" href="mailto:jayeshsingh62@gmail.com">jayeshsingh62@gmail.com <i class="fas fa-arrow-right"></i></a>
 				<div class="footer-bottom">
-					&copy; <span id="year">2026</span> Jayesh Singh · Built with too much C++ and caffeine.
+					<span>&copy; <span id="year">2026</span> Jayesh Singh</span>
+					<div class="socials">
+						<a href="https://github.com/jayeshsingh62" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+						<a href="https://www.linkedin.com/in/jayesh-singh-6b61651b1/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+						<a href="documents/Jayesh_Kumar_Singh_Resume.pdf" target="_blank" rel="noopener" aria-label="Resume"><i class="fas fa-file-alt"></i></a>
+					</div>
 				</div>
 			</div>
 		</footer>
 
-		<!-- Scripts -->
-		<script src="assets/js/jquery.min.js"></script>
-		<script src="assets/js/browser.min.js"></script>
-		<script src="assets/js/breakpoints.min.js"></script>
-		<script src="assets/js/util.js"></script>
 		<script>
-			// Sticky header state
 			(function () {
 				var header = document.getElementById('siteHeader');
-				var onScroll = function () {
-					if (window.scrollY > 24) header.classList.add('scrolled');
-					else header.classList.remove('scrolled');
-				};
+				var onScroll = function () { header.classList.toggle('scrolled', window.scrollY > 24); };
 				window.addEventListener('scroll', onScroll, { passive: true });
 				onScroll();
 
@@ -356,7 +338,6 @@
 					items.forEach(function (el) { el.classList.add('in'); });
 				}
 
-				// Current year
 				document.getElementById('year').textContent = new Date().getFullYear();
 			})();
 		</script>
