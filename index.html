@@ -61,7 +61,7 @@
 					<div><dt>Shipped on Steam</dt><dd>Spell Code SlingerZ <span>· Nov 2026</span></dd></div>
 					<div><dt>Netcode</dt><dd>14-Frame Rollback <span>· P2P</span></dd></div>
 					<div><dt>Stack</dt><dd>C++ · C# <span>· UE5 · Unity</span></dd></div>
-					<div><dt>MS Game Design · RIT</dt><dd>4.0 <span>GPA</span></dd></div>
+					<div><dt>MS Game Design &amp; Dev · RIT</dt><dd>4.0 <span>GPA</span></dd></div>
 				</dl>
 			</div>
 		</section>
@@ -94,6 +94,7 @@
 						<ul>
 							<li>Engineered a peer-to-peer networking foundation using <strong>Facepunch.Steamworks</strong> and <strong>BestoNet rollback netcode</strong> that corrects up to <strong>14 frames of misprediction</strong>, with adaptive input delay (3–6 frames) driven by live ping.</li>
 							<li>Built offline AI bot opponents with platform-graph pathfinding (jumps, drops, slides, portals) across three difficulty tiers, verified by an <strong>automated simulation harness across 40+ arenas</strong>.</li>
+							<li>Built <strong>desync diagnostics</strong> that hash physics, combat, and resource state and record both peers' input buffers, used to find and fix bugs that appeared only at high ping.</li>
 							<li>Managed version control and cross-discipline integration across a 5-person team to keep builds stable through Steam release.</li>
 						</ul>
 						<div class="tags"><span>Rollback Netcode</span><span>BestoNet</span><span>Steamworks</span><span>Pathfinding</span><span>Automated Testing</span></div>
@@ -121,9 +122,9 @@
 								<div><dt>Engine</dt><dd>UE5 · C++</dd></div>
 							</dl>
 							<ul>
-								<li>Data-driven C++ melee combat system with multi-stage combos, input buffering, and sequence validation for responsive attacks.</li>
-								<li>3D character controller (walk, sprint, crouch, dodge) wired to a Blueprint Animation State Machine, triggering Animation Montages from C++ for dodges and context-sensitive hit reactions.</li>
-								<li>Custom C++ AI Controllers using Behavior Trees &amp; Blackboards, with a token-based aggression system and posture stun-window finishers.</li>
+								<li>Data-driven C++ melee combat system with multi-stage combos defined in Data Tables and an input queue that buffers attacks for responsive chaining.</li>
+								<li>C++ character controller (sprint, crouch, block, stamina, directional dodge) wired to a Blueprint Animation State Machine, triggering Animation Montages from C++ for dodges and context-sensitive hit reactions.</li>
+								<li>Melee, sword, ranged, and boss enemies on a shared C++ base class, using Behavior Trees, Blackboards, and Blueprint AI Controllers, with attack tokens that limit simultaneous attackers and posture breaks that enable finishers.</li>
 							</ul>
 							<div class="tags"><span>C++</span><span>UE5</span><span>Behavior Trees</span><span>Animation Montages</span></div>
 						</div>
@@ -275,6 +276,7 @@
 							<p class="job-sub"><a href="spell-code-slingerz.html" style="border-bottom: 1px solid var(--accent);">Spell Code SlingerZ</a> — shipped on Steam (Nov 2026)</p>
 							<ul>
 								<li>Engineered a peer-to-peer networking architecture for up to 4 players using BestoNet rollback netcode, correcting up to 14 frames of misprediction with adaptive input delay (3–6 frames) based on ping.</li>
+								<li>Built desync diagnostics (state hashing and input-buffer capture from both peers) to find and fix bugs that appeared only at high ping.</li>
 								<li>Integrated Facepunch.Steamworks for platform connectivity and matchmaking.</li>
 								<li>Built offline AI bots with platform-graph pathfinding and three difficulty tiers, verified with an automated simulation harness across 40+ arenas.</li>
 								<li>Managed version control and cross-discipline integration across a 5-person team to keep builds stable through Steam release.</li>
@@ -318,9 +320,9 @@
 
 				<div class="edu-grid">
 					<div class="edu reveal">
-						<p class="edu-meta">2024 – 2026 · Rochester, NY<span class="gpa">GPA 4.0</span></p>
+						<p class="edu-meta">2024 – May 2026 · Rochester, NY<span class="gpa">GPA 4.0</span></p>
 						<h3>Rochester Institute of Technology</h3>
-						<p class="edu-degree">MS — Game Design &amp; Development</p>
+						<p class="edu-degree">MS — Game Design &amp; Development (STEM-designated)</p>
 						<p class="edu-extra">Game Dev Processes · Game Design · AI Programming · Game Graphics Programming · Game Engine Development</p>
 					</div>
 					<div class="edu reveal">
