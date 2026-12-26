@@ -1,0 +1,320 @@
+<!DOCTYPE HTML>
+<html lang="en">
+	<head>
+		<title>Spell Code SlingerZ — Technical Breakdown | Jayesh Singh</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content="Technical breakdown of Spell Code SlingerZ: peer-to-peer rollback netcode (BestoNet + Facepunch.Steamworks), adaptive input delay, platform-graph bot AI, and automated simulation testing across 40+ arenas." />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" />
+		<link rel="stylesheet" href="assets/css/fontawesome-all.min.css" />
+		<link rel="stylesheet" href="assets/css/custom.css" />
+		<noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
+	</head>
+	<body>
+
+		<!-- Header / Nav -->
+		<header class="site-header scrolled" id="siteHeader">
+			<div class="nav-inner">
+				<a href="index.html" class="brand">
+					<span class="brand-name">Jayesh Singh</span>
+					<span class="brand-role">// Tech Breakdown</span>
+				</a>
+				<nav>
+					<ul class="nav-links">
+						<li class="nav-link"><a href="#netcode"><span>01</span>Netcode</a></li>
+						<li class="nav-link"><a href="#ai"><span>02</span>Bot AI</a></li>
+						<li class="nav-link"><a href="#shipping"><span>03</span>Release</a></li>
+						<li><a href="documents/Jayesh_Kumar_Singh_Resume.pdf" class="btn btn-outline btn-sm" target="_blank" rel="noopener">Resume</a></li>
+					</ul>
+				</nav>
+			</div>
+		</header>
+
+		<!-- Case Study Hero -->
+		<section class="case-hero">
+			<div class="section-wrap">
+				<a href="index.html#projects" class="back-link"><i class="fas fa-arrow-left"></i> Back to Portfolio</a>
+				<p class="kicker">Shipped Steam Case Study · Unity / C#</p>
+				<h1>Spell Code SlingerZ</h1>
+				<p class="case-lead">
+					A 2–4 player Y2K punk 2D party brawler shipped on Steam (November 2026) by a 5-person team at BitForwardGames.
+					I owned the <strong>peer-to-peer rollback networking architecture</strong>, <strong>Steamworks integration</strong>,
+					<strong>offline AI bot pathfinding</strong>, and <strong>build stability through launch</strong>.
+				</p>
+				<div class="case-actions">
+					<a class="btn btn-primary btn-sm" href="https://store.steampowered.com/app/4500000/Spell_Code_SlingerZ/" target="_blank" rel="noopener"><i class="fab fa-steam"></i> View on Steam</a>
+					<a class="btn btn-outline btn-sm" href="documents/Jayesh_Kumar_Singh_Resume.pdf" target="_blank" rel="noopener"><i class="fas fa-file-alt"></i> Resume</a>
+					<a class="btn btn-outline btn-sm" href="index.html#contact"><i class="fas fa-envelope"></i> Contact</a>
+				</div>
+				<dl class="metric-strip">
+					<div><dt>Misprediction Window</dt><dd>Up to 14 Frames<span>Rollback correction via BestoNet</span></dd></div>
+					<div><dt>Adaptive Input Delay</dt><dd>3–6 Frames<span>Scaled dynamically by ping</span></dd></div>
+					<div><dt>Automated Test Scope</dt><dd>40+ Arenas<span>Bot simulation harness</span></dd></div>
+					<div><dt>Multiplayer Scale</dt><dd>2–4 Online<span>P2P via Facepunch.Steamworks</span></dd></div>
+				</dl>
+			</div>
+		</section>
+
+		<!-- 01: Rollback Netcode -->
+		<section class="case-section" id="netcode">
+			<div class="section-wrap">
+				<header class="section-head reveal">
+					<span class="section-num">01</span>
+					<h2>Rollback Netcode &amp; Steamworks P2P</h2>
+					<p>Keeping a fast-paced 2–4 player brawler responsive without paying dedicated-server overhead.</p>
+				</header>
+
+				<div class="case-prose reveal">
+					<p>
+						In a 2D platform brawler where spells, knockbacks, and dodges resolve in tight frame windows, pure lockstep
+						feels sluggish on higher-ping connections, while a server-authoritative model adds infrastructure cost and
+						latency overhead for a small indie launch. I built a <strong>peer-to-peer networking foundation</strong>
+						combining <strong>Facepunch.Steamworks</strong> for connectivity and matchmaking with <strong>BestoNet rollback netcode</strong>
+						for synchronized simulation.
+					</p>
+					<p>
+						Rather than relying on a fixed delay buffer, input delay adapts between <strong>3 and 6 frames based on measured ping</strong>,
+						while BestoNet absorbs and corrects <strong>up to 14 frames of misprediction</strong> when remote inputs arrive late.
+						That balance keeps local controls snappy under normal latency while limiting visible hit/position snaps during spikes.
+					</p>
+				</div>
+
+				<div class="diagram-card reveal">
+					<div class="diagram-title">
+						<span>Figure 01 // P2P Rollback &amp; Adaptive Delay Flow</span>
+						<span>2–4 Peers · Frame-Synced Simulation</span>
+					</div>
+					<svg viewBox="0 0 920 230" role="img" aria-label="Diagram showing local input, adaptive 3 to 6 frame delay, BestoNet 14-frame rollback buffer, and Facepunch Steamworks P2P exchange">
+						<defs>
+							<marker id="arrowAccent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+								<path d="M 0 1 L 10 5 L 0 9 z" fill="#ff6b2c"/>
+							</marker>
+							<marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+								<path d="M 0 1 L 10 5 L 0 9 z" fill="#66c0f4"/>
+							</marker>
+						</defs>
+
+						<!-- Background subtle frame -->
+						<rect x="1" y="1" width="918" height="228" fill="#101217" stroke="#23262e" />
+
+						<!-- Node 1: Local Input -->
+						<rect x="28" y="42" width="160" height="72" fill="#14161b" stroke="#353944" />
+						<rect x="28" y="42" width="160" height="3" fill="#ff6b2c" />
+						<text x="108" y="72" text-anchor="middle" fill="#eceae5" font-family="Chakra Petch, sans-serif" font-size="14" font-weight="600">LOCAL INPUT</text>
+						<text x="108" y="94" text-anchor="middle" fill="#9a9ca3" font-family="JetBrains Mono, monospace" font-size="10">Sampled per frame</text>
+
+						<!-- Node 2: Adaptive Input Delay -->
+						<rect x="236" y="42" width="190" height="72" fill="#14161b" stroke="#353944" />
+						<rect x="236" y="42" width="190" height="3" fill="#ff6b2c" />
+						<text x="331" y="72" text-anchor="middle" fill="#eceae5" font-family="Chakra Petch, sans-serif" font-size="14" font-weight="600">ADAPTIVE DELAY</text>
+						<text x="331" y="94" text-anchor="middle" fill="#ff6b2c" font-family="JetBrains Mono, monospace" font-size="10">3–6 frames (by ping)</text>
+
+						<!-- Node 3: BestoNet Rollback -->
+						<rect x="474" y="34" width="210" height="88" fill="#14161b" stroke="#ff6b2c" stroke-width="1.2" />
+						<text x="579" y="64" text-anchor="middle" fill="#eceae5" font-family="Chakra Petch, sans-serif" font-size="14" font-weight="700">BESTONET ROLLBACK</text>
+						<text x="579" y="85" text-anchor="middle" fill="#9a9ca3" font-family="JetBrains Mono, monospace" font-size="10">State snapshot buffer</text>
+						<text x="579" y="103" text-anchor="middle" fill="#ff6b2c" font-family="JetBrains Mono, monospace" font-size="10">≤ 14-frame correction</text>
+
+						<!-- Node 4: Rendered Frame -->
+						<rect x="732" y="42" width="160" height="72" fill="#14161b" stroke="#353944" />
+						<rect x="732" y="42" width="160" height="3" fill="#66c0f4" />
+						<text x="812" y="72" text-anchor="middle" fill="#eceae5" font-family="Chakra Petch, sans-serif" font-size="14" font-weight="600">SIM &amp; RENDER</text>
+						<text x="812" y="94" text-anchor="middle" fill="#9a9ca3" font-family="JetBrains Mono, monospace" font-size="10">Synced match state</text>
+
+						<!-- Bottom Node: Facepunch.Steamworks -->
+						<rect x="236" y="154" width="448" height="50" fill="#14161b" stroke="#66c0f4" stroke-opacity="0.65" />
+						<text x="460" y="177" text-anchor="middle" fill="#66c0f4" font-family="Chakra Petch, sans-serif" font-size="13" font-weight="600">FACEPUNCH.STEAMWORKS · P2P TRANSPORT &amp; MATCHMAKING</text>
+						<text x="460" y="194" text-anchor="middle" fill="#9a9ca3" font-family="JetBrains Mono, monospace" font-size="10">Remote peer inputs (2–4 players) + RTT ping telemetry</text>
+
+						<!-- Arrows top flow -->
+						<line x1="188" y1="78" x2="231" y2="78" stroke="#ff6b2c" stroke-width="1.6" marker-end="url(#arrowAccent)" />
+						<line x1="426" y1="78" x2="469" y2="78" stroke="#ff6b2c" stroke-width="1.6" marker-end="url(#arrowAccent)" />
+						<line x1="684" y1="78" x2="727" y2="78" stroke="#ff6b2c" stroke-width="1.6" marker-end="url(#arrowAccent)" />
+
+						<!-- Arrows Steamworks <-> Delay & Rollback -->
+						<line x1="331" y1="154" x2="331" y2="119" stroke="#66c0f4" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arrowBlue)" />
+						<text x="340" y="140" fill="#66c0f4" font-family="JetBrains Mono, monospace" font-size="9">RTT</text>
+
+						<line x1="579" y1="154" x2="579" y2="127" stroke="#66c0f4" stroke-width="1.4" marker-end="url(#arrowBlue)" />
+						<text x="588" y="143" fill="#66c0f4" font-family="JetBrains Mono, monospace" font-size="9">Remote Inputs</text>
+
+						<line x1="108" y1="114" x2="108" y2="179" stroke="#66c0f4" stroke-width="1.4" />
+						<line x1="108" y1="179" x2="231" y2="179" stroke="#66c0f4" stroke-width="1.4" marker-end="url(#arrowBlue)" />
+						<text x="169" y="172" text-anchor="middle" fill="#66c0f4" font-family="JetBrains Mono, monospace" font-size="9">Send local</text>
+					</svg>
+				</div>
+
+				<div class="two-col-notes reveal">
+					<div class="note-card">
+						<h3>Key Engineering Tradeoffs</h3>
+						<ul>
+							<li><strong>Rollback vs. pure delay:</strong> Combining 3–6 frame adaptive input delay with a 14-frame rollback ceiling avoids sluggish controls on moderate ping while preventing runaway resimulation on bad spikes.</li>
+							<li><strong>P2P vs. dedicated servers:</strong> Using Facepunch.Steamworks eliminated hosting costs and simplified Steam friend/matchmaking integration for a 5-person release.</li>
+						</ul>
+					</div>
+					<div class="note-card">
+						<h3>What I Owned</h3>
+						<ul>
+							<li>Peer-to-peer networking foundation supporting 2–4 online players.</li>
+							<li>BestoNet rollback integration and ping-driven adaptive input delay tuning.</li>
+							<li>Facepunch.Steamworks platform connectivity and matchmaking setup.</li>
+						</ul>
+					</div>
+				</div>
+
+				<div class="case-media-frame reveal">
+					<video poster="images/SpellCodeSlingerZ-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Spell Code SlingerZ gameplay clip">
+						<source src="images/SpellCodeSlingerZ.mp4" type="video/mp4" />
+					</video>
+				</div>
+			</div>
+		</section>
+
+		<!-- 02: Bot AI & Automated Simulation Harness -->
+		<section class="case-section" id="ai">
+			<div class="section-wrap">
+				<header class="section-head reveal">
+					<span class="section-num">02</span>
+					<h2>Platform-Graph Bot AI &amp; Automated Testing</h2>
+					<p>Giving offline players credible opponents across 40+ arenas — verified systematically, not just by manual playtesting.</p>
+				</header>
+
+				<div class="case-prose reveal">
+					<p>
+						Standard 2D grid/NavMesh navigation breaks down quickly in platform brawlers with one-way platforms,
+						drops, slides, and portals. I designed <strong>offline AI bot opponents powered by a platform-graph
+						pathfinding layer</strong> where platforms act as graph nodes and movement mechanics (<strong>jumps,
+						drops, slides, and portals</strong>) are modeled as traversal edges.
+					</p>
+					<p>
+						On top of navigation, bots ship with <strong>three difficulty tiers</strong> so new players can ramp up
+						smoothly. To avoid chasing stuck-bot regressions manually across a large arena pool, I built an
+						<strong>automated simulation harness</strong> that exercised bot matches across <strong>40+ arenas</strong>.
+					</p>
+				</div>
+
+				<div class="diagram-card reveal">
+					<div class="diagram-title">
+						<span>Figure 02 // Conceptual Platform-Graph Traversal</span>
+						<span>Verified across 40+ arenas</span>
+					</div>
+					<svg viewBox="0 0 920 220" role="img" aria-label="Conceptual diagram of platform-graph nodes connected by Jump, Drop, Slide, and Portal edges feeding into an automated 40+ arena simulation harness">
+						<defs>
+							<marker id="edgeArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+								<path d="M 0 1 L 10 5 L 0 9 z" fill="#ff6b2c"/>
+							</marker>
+							<marker id="edgeBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+								<path d="M 0 1 L 10 5 L 0 9 z" fill="#66c0f4"/>
+							</marker>
+						</defs>
+						<rect x="1" y="1" width="918" height="218" fill="#101217" stroke="#23262e" />
+
+						<!-- Platforms / Nodes -->
+						<rect x="44" y="140" width="160" height="28" fill="#1a1d26" stroke="#eceae5" stroke-opacity="0.6" />
+						<text x="124" y="159" text-anchor="middle" fill="#eceae5" font-family="JetBrains Mono, monospace" font-size="11">NODE A (Floor)</text>
+
+						<rect x="240" y="64" width="150" height="28" fill="#1a1d26" stroke="#eceae5" stroke-opacity="0.6" />
+						<text x="315" y="83" text-anchor="middle" fill="#eceae5" font-family="JetBrains Mono, monospace" font-size="11">NODE B (High)</text>
+
+						<rect x="430" y="140" width="150" height="28" fill="#1a1d26" stroke="#eceae5" stroke-opacity="0.6" />
+						<text x="505" y="159" text-anchor="middle" fill="#eceae5" font-family="JetBrains Mono, monospace" font-size="11">NODE C (Mid)</text>
+
+						<rect x="612" y="54" width="150" height="28" fill="#1a1d26" stroke="#66c0f4" />
+						<text x="687" y="73" text-anchor="middle" fill="#66c0f4" font-family="JetBrains Mono, monospace" font-size="11">NODE D (Portal)</text>
+
+						<!-- Jump edge A -> B -->
+						<path d="M 165 140 Q 192 78 235 78" fill="none" stroke="#ff6b2c" stroke-width="1.8" marker-end="url(#edgeArrow)" />
+						<text x="172" y="88" fill="#ff6b2c" font-family="JetBrains Mono, monospace" font-size="10">JUMP</text>
+
+						<!-- Drop edge B -> C -->
+						<path d="M 390 88 Q 418 112 452 136" fill="none" stroke="#ff6b2c" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#edgeArrow)" />
+						<text x="424" y="103" fill="#ff6b2c" font-family="JetBrains Mono, monospace" font-size="10">DROP</text>
+
+						<!-- Slide edge A -> C -->
+						<line x1="204" y1="154" x2="425" y2="154" stroke="#9a9ca3" stroke-width="1.6" marker-end="url(#edgeArrow)" />
+						<text x="315" y="147" text-anchor="middle" fill="#9a9ca3" font-family="JetBrains Mono, monospace" font-size="10">SLIDE / RUN</text>
+
+						<!-- Portal edge C -> D -->
+						<path d="M 555 140 Q 600 95 628 86" fill="none" stroke="#66c0f4" stroke-width="1.8" marker-end="url(#edgeBlue)" />
+						<text x="598" y="128" fill="#66c0f4" font-family="JetBrains Mono, monospace" font-size="10">PORTAL</text>
+
+						<!-- Right summary block: Harness -->
+						<rect x="782" y="34" width="112" height="152" fill="#14161b" stroke="#ff6b2c" stroke-opacity="0.8" />
+						<text x="838" y="64" text-anchor="middle" fill="#ff6b2c" font-family="Chakra Petch, sans-serif" font-size="12" font-weight="700">SIM</text>
+						<text x="838" y="80" text-anchor="middle" fill="#ff6b2c" font-family="Chakra Petch, sans-serif" font-size="12" font-weight="700">HARNESS</text>
+						<line x1="798" y1="94" x2="878" y2="94" stroke="#23262e" />
+						<text x="838" y="116" text-anchor="middle" fill="#eceae5" font-family="JetBrains Mono, monospace" font-size="11">40+ Arenas</text>
+						<text x="838" y="138" text-anchor="middle" fill="#9a9ca3" font-family="JetBrains Mono, monospace" font-size="10">3 Bot Tiers</text>
+						<text x="838" y="160" text-anchor="middle" fill="#9a9ca3" font-family="JetBrains Mono, monospace" font-size="10">Edge Checks</text>
+					</svg>
+				</div>
+			</div>
+		</section>
+
+		<!-- 03: Build Stability & Release -->
+		<section class="case-section" id="shipping">
+			<div class="section-wrap">
+				<header class="section-head reveal">
+					<span class="section-num">03</span>
+					<h2>Build Stability &amp; Shipping Pipeline</h2>
+					<p>Keeping a 5-person multiplayer project shippable from prototype through Steam launch.</p>
+				</header>
+
+				<div class="two-col-notes reveal">
+					<div class="note-card">
+						<h3>Version Control &amp; Integration</h3>
+						<p>
+							Managed repository workflow and cross-discipline integration across programming, art, and design
+							so incoming gameplay changes didn't break multiplayer synchronization or playable builds during the
+							multi-month sprint to launch.
+						</p>
+					</div>
+					<div class="note-card">
+						<h3>Why It Matters for Production Teams</h3>
+						<p>
+							Shipping a networked title on Steam requires coordinating code determinism, arena updates,
+							matchmaking connectivity, and QA verification at the same time — not just implementing isolated
+							features in a solo sandbox.
+						</p>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Footer -->
+		<footer class="site-footer" id="contact">
+			<div class="section-wrap">
+				<p class="kicker reveal">Open to Gameplay, Network, Systems &amp; XR/Simulation roles</p>
+				<h2 class="reveal">Let's build something.</h2>
+				<a class="footer-mail reveal" href="mailto:jayeshsingh62@gmail.com">jayeshsingh62@gmail.com <i class="fas fa-arrow-right"></i></a>
+				<div class="footer-bottom">
+					<span>&copy; <span id="year">2026</span> Jayesh Singh · <a href="index.html">Back to Portfolio</a></span>
+					<div class="socials">
+						<a href="https://github.com/jayeshsingh62" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+						<a href="https://www.linkedin.com/in/jayesh-singh-6b61651b1/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+						<a href="documents/Jayesh_Kumar_Singh_Resume.pdf" target="_blank" rel="noopener" aria-label="Resume"><i class="fas fa-file-alt"></i></a>
+					</div>
+				</div>
+			</div>
+		</footer>
+
+		<script>
+			(function () {
+				var items = document.querySelectorAll('.reveal');
+				if ('IntersectionObserver' in window) {
+					var io = new IntersectionObserver(function (entries) {
+						entries.forEach(function (e) {
+							if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+						});
+					}, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+					items.forEach(function (el) { io.observe(el); });
+				} else {
+					items.forEach(function (el) { el.classList.add('in'); });
+				}
+				document.getElementById('year').textContent = new Date().getFullYear();
+			})();
+		</script>
+	</body>
+</html>

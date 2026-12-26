@@ -277,7 +277,180 @@ img, video { display: block; max-width: 100%; }
 	background: var(--bg-2);
 	border: 1px solid var(--line);
 }
-.project-links { margin-top: 1.4rem; }
+.project-links { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1.4rem; }
+
+/* Pure-CSS HUD card for projects without public gameplay footage */
+.project-media-hud {
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	padding: 1.25rem;
+	background:
+		radial-gradient(circle at 85% 20%, rgba(255, 107, 44, 0.16), transparent 55%),
+		linear-gradient(135deg, #12141a 0%, #191c24 100%);
+	border: 1px solid var(--line-2);
+}
+.hud-grid-bg {
+	position: absolute;
+	inset: 0;
+	background-image:
+		linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+		linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+	background-size: 28px 28px;
+	pointer-events: none;
+}
+.hud-label {
+	position: relative;
+	z-index: 1;
+	font: 500 0.7rem/1 var(--mono);
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--accent);
+}
+.hud-modules {
+	position: relative;
+	z-index: 1;
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 0.6rem;
+}
+.hud-module {
+	padding: 0.65rem 0.75rem;
+	background: rgba(13, 14, 17, 0.78);
+	border: 1px solid var(--line-2);
+	border-left: 2px solid var(--accent);
+}
+.hud-module strong {
+	display: block;
+	font: 600 0.85rem/1.2 var(--display);
+	text-transform: uppercase;
+	margin-bottom: 0.2rem;
+}
+.hud-module span {
+	display: block;
+	font: 400 0.68rem/1.3 var(--mono);
+	color: var(--muted);
+}
+
+/* ----- Technical Breakdown / Case Study Pages --------------------------- */
+
+.case-hero {
+	padding: 7.5rem 0 3.5rem;
+	border-bottom: 1px solid var(--line);
+	background:
+		radial-gradient(circle at 80% 10%, rgba(255, 107, 44, 0.12), transparent 45%),
+		radial-gradient(circle at 15% 80%, rgba(102, 192, 244, 0.08), transparent 40%),
+		var(--bg);
+}
+.back-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5em;
+	font: 500 0.78rem/1 var(--mono);
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--muted);
+	margin-bottom: 1.8rem;
+	transition: color 0.2s var(--ease);
+}
+.back-link:hover { color: var(--accent); }
+.case-hero h1 {
+	font: 700 clamp(2.2rem, 5vw, 3.8rem)/1.02 var(--display);
+	text-transform: uppercase;
+	margin-bottom: 1.1rem;
+}
+.case-lead {
+	max-width: 66ch;
+	font-size: 1.1rem;
+	line-height: 1.65;
+	color: #c4c3bf;
+	margin-bottom: 2rem;
+}
+.case-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 2.5rem; }
+
+.metric-strip {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	border-top: 1px solid var(--line-2);
+}
+.metric-strip > div { padding: 1.1rem 1.2rem 0 0; }
+.metric-strip > div + div { padding-left: 1.2rem; border-left: 1px solid var(--line); }
+.metric-strip dt {
+	font: 400 0.7rem/1 var(--mono);
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--dim);
+	margin-bottom: 0.45rem;
+}
+.metric-strip dd { font: 600 1.25rem/1.2 var(--display); color: var(--text); }
+.metric-strip dd span { display: block; font: 400 0.8rem/1.4 var(--body); color: var(--muted); margin-top: 0.2rem; }
+
+.case-section { padding: 4.5rem 0; border-bottom: 1px solid var(--line); }
+.case-prose { max-width: 72ch; color: #c9c7c2; font-size: 1rem; line-height: 1.72; }
+.case-prose p + p { margin-top: 1rem; }
+.case-prose strong { color: var(--text); font-weight: 600; }
+
+.diagram-card {
+	margin: 2.2rem 0;
+	padding: 1.5rem;
+	background: var(--bg-2);
+	border: 1px solid var(--line-2);
+}
+.diagram-title {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 1rem;
+	font: 500 0.75rem/1 var(--mono);
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--dim);
+	margin-bottom: 1.2rem;
+	padding-bottom: 0.8rem;
+	border-bottom: 1px solid var(--line);
+}
+.diagram-title span:first-child { color: var(--accent); }
+.diagram-card svg { display: block; width: 100%; height: auto; }
+
+.two-col-notes {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+	gap: 1.25rem;
+	margin-top: 2rem;
+}
+.note-card {
+	padding: 1.4rem;
+	background: var(--bg-2);
+	border: 1px solid var(--line);
+	border-top: 2px solid var(--accent);
+}
+.note-card h3 {
+	font: 600 1.05rem/1.25 var(--display);
+	text-transform: uppercase;
+	margin-bottom: 0.65rem;
+}
+.note-card p, .note-card li { font-size: 0.94rem; color: var(--muted); line-height: 1.6; }
+.note-card ul li { position: relative; padding-left: 1.1rem; margin-bottom: 0.45rem; }
+.note-card ul li::before {
+	content: "";
+	position: absolute; left: 0; top: 0.68em;
+	width: 6px; height: 2px;
+	background: var(--accent);
+}
+
+.case-media-frame {
+	margin-top: 2rem;
+	border: 1px solid var(--line-2);
+	overflow: hidden;
+	background: #000;
+}
+.case-media-frame video { width: 100%; max-height: 460px; object-fit: cover; }
+
+@media (max-width: 860px) {
+	.metric-strip { grid-template-columns: repeat(2, 1fr); }
+	.metric-strip > div:nth-child(3) { padding-left: 0; border-left: 0; }
+	.metric-strip > div { padding-bottom: 1rem; }
+}
 
 /* Featured project: wide two-column layout */
 .project-featured { margin-bottom: 4.5rem; }
